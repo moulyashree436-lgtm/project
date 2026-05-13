@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mandavya College | Student Support Desk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+            padding-top: 100px;      /* increased for larger header */
+            color: #1e293b;
+        }
+
+        /* ========= FIXED HEADER ========= */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0.8rem 5%;
+            z-index: 1000;
+            transition: 0.2s;
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .logoText {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* IMPROVED LOGO STYLES */
+        .logo {
+            background: #f8fafc;
+            padding: 6px;
+            border-radius: 50%;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+        .logo-img {
+            height: 70px;
+            width: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: white;
+            display: block;
+        }
+
+        /* College name - BIG & PRIORITY */
+        .college-title {
+            line-height: 1.2;
+        }
+        .college-name-main {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b4d, #1e3a8a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .project-sub {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #475569;
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+        .project-sub i {
+            color: #3b82f6;
+            margin-right: 6px;
+        }
+
+        .menus {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .menus li {
+            list-style: none;
+        }
+
+        .m {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .m:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background: #3b82f6;
+            border-radius: 4px;
+            transition: width 0.25s ease;
+        }
+
+        .m:hover:after {
+            width: 100%;
+        }
+
+        .m:hover {
+            color: #2563eb;
+        }
+
+        section, #home, #about, #photos, #contact {
+            scroll-margin-top: 110px;
+        }
+
+        /* ========= HERO SECTION ========= */
+        #home {
+            min-height: calc(100vh - 100px);
+            background: linear-gradient(105deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%), url('./pictures/Complaint-mgt.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 2rem 6rem;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .home-content {
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 2.5rem 2rem;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .home-content h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .home-content p {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 2rem;
+        }
+
+        .go-btn {
+            background: linear-gradient(100deg, #1e3a8a, #3b82f6);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .go-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 22px rgba(37,99,235,0.4);
+        }
+
+        .go-letter {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+        }
+
+        /* ABOUT, PHOTOS, CONTACT (unchanged but refined) */
+        #about {
+            background: #ffffff;
+            padding: 5rem 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        .about-container {
+            max-width: 1100px;
+            background: #fefeff;
+            border-radius: 2rem;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            border: 1px solid #eef2ff;
+        }
+        .abt-heading {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #1e293b, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.8rem;
+            text-align: center;
+        }
+        .about-container h2 {
+            font-size: 1.5rem;
+            margin: 1.6rem 0 0.8rem 0;
+            color: #0f3b7a;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-container p, .about-container li {
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+        .about-container ul {
+            padding-left: 1.6rem;
+            margin: 1rem 0;
+        }
+        #photos {
+            background: #f1f5f9;
+            padding: 4rem 2rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            color: #0f172a;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #3b82f6;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+        .images {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        .photo-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            flex: 1 1 400px;
+            max-width: 550px;
+        }
+        .photo-card:hover {
+            transform: translateY(-8px);
+        }
+        .photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .photo-caption {
+            padding: 1rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            text-align: center;
+        }
+        #contact {
+            background: linear-gradient(145deg, #f8fafc, #ffffff);
+            padding: 5rem 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        .child-con {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+        .heading-clg {
+            background: linear-gradient(135deg, #0f2b4d, #1e3a8a);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .clg-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: white;
+        }
+        .info-contact {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: #f8fafc;
+            padding: 1rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #e2edff;
+        }
+        .contact-item i {
+            font-size: 1.6rem;
+            width: 2rem;
+            color: #2563eb;
+        }
+        .map iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+            border-radius: 20px;
+        }
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 900px) {
+            body { padding-top: 130px; }
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 5%;
+            }
+            .logoText { flex-wrap: wrap; justify-content: center; text-align: center; }
+            .college-name-main { font-size: 1.6rem; }
+            .project-sub { font-size: 0.85rem; }
+            .menus { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+            #home { justify-content: center; padding: 2rem; background-attachment: scroll; }
+            .home-content h1 { font-size: 1.8rem; }
+        }
+        @media (max-width: 550px) {
+            .college-name-main { font-size: 1.4rem; }
+            .logo-img { height: 55px; width: 55px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logoText">
+        <div class="logo">
+            <img class="logo-img" src="./pictures/clglogo.jpeg" alt="Mandavya College Logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/70x70?text=MGC';">
+        </div>
+        <div class="college-title">
+            <div class="college-name-main">MANDAVYA FIRST GRADE COLLEGE</div>
+            <div class="project-sub"><i class="fas fa-graduation-cap"></i> Student Support Desk | Complaint Management System</div>
+        </div>
+    </div>
+    <ul class="menus">
+        <li><a class="m" href="#home"><i class="fas fa-home"></i> HOME</a></li>
+        <li><a class="m" href="#about"><i class="fas fa-info-circle"></i> ABOUT</a></li>
+        <li><a class="m" href="#photos"><i class="fas fa-images"></i> PHOTOS</a></li>
+        <li><a class="m" href="#contact"><i class="fas fa-phone-alt"></i> CONTACT</a></li>
+    </ul>
+</div>
+
+<section id="home">
+    <div class="home-content">
+        <h1>👩‍🎓 Your Voice,<br>Our Priority</h1>
+        <p>Seamless complaint registration & real-time tracking.<br>Empowering students with a smart digital support system.</p>
+        <button class="go-btn"><a href="https://mycomplaintsystem-29428.web.app/" class="go-letter" target="_blank">🚀 ACCESS PORTAL</a></button>
+    </div>
+</section>
+
+<section id="about">
+    <div class="about-container">
+        <h1 class="abt-heading"><i class="fas fa-university"></i> About Student Support Desk</h1>
+        <p>The Student Support Desk is a modern, web-based platform that allows students to submit, manage, and track college-related complaints efficiently. It eliminates paperwork and ensures transparency between students and administration.</p>
+        <h2><i class="fas fa-star-of-life"></i> Key Features</h2>
+        <ul>
+            <li><i class="fas fa-check-circle" style="color:#3b82f6;"></i> Secure student login & registration</li>
+            <li><i class="fas fa-pen-alt"></i> Instant complaint submission with categories</li>
+            <li><i class="fas fa-chart-line"></i> Real‑time status tracking (Pending / Resolved)</li>
+            <li><i class="fas fa-edit"></i> Edit or delete complaints before resolution</li>
+            <li><i class="fas fa-user-shield"></i> Admin dashboard to manage & respond</li>
+        </ul>
+        <h2><i class="fas fa-cogs"></i> How It Works</h2>
+        <p>Students log in → Submit complaint with details → Admin reviews & updates status → Student gets notified. Simple, fast, and accountable.</p>
+        <h2><i class="fas fa-bullseye"></i> Our Goal</h2>
+        <p>To create a fully digital, student-friendly ecosystem where every concern is addressed swiftly, fostering a better campus experience.</p>
+    </div>
+</section>
+
+<section id="photos">
+    <h2 class="section-title"><i class="fas fa-camera-retro"></i> Platform Sneak Peek</h2>
+    <div class="images">
+        <div class="photo-card">
+            <img src="./pictures/login-photo.png" alt="Login Interface">
+            <div class="photo-caption"><i class="fas fa-sign-in-alt"></i> Secure Login Interface</div>
+        </div>
+        <div class="photo-card">
+            <img src="./pictures/user-first-complaint.png" alt="Complaint Dashboard">
+            <div class="photo-caption"><i class="fas fa-file-alt"></i> Submit Your First Complaint</div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="child-con">
+        <div class="heading-clg">
+            <h1 class="clg-name"><i class="fas fa-landmark"></i> MANDAVYA FIRST GRADE COLLEGE</h1>
+        </div>
+        <div class="info-contact">
+            <div class="contact-item"><i class="fas fa-envelope"></i><p>mfgcjs@gmail.com</p></div>
+            <div class="contact-item"><i class="fas fa-mobile-alt"></i><p>+91 63608 99303</p></div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><p>Mandavya First Grade College, Janasagara Campus, MC Road, Mandya - 571401</p></div>
+            <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249272.03617924903!2d76.59805297851561!3d12.524401527645786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bafa0df7d59ff33%3A0x512e3adc797be97b!2sMandavya%20First%20Grade%20College%2CMandya!5e0!3m2!1sen!2sin!4v1775635337834!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe></div>
+        </div>
+    </div>
+</section>
+
+<div class="footer">
+    <p>© 2025 Mandavya First Grade College — Student Support Desk | <a href="#home" style="color:#94a3b8;"><i class="fas fa-arrow-up"></i> Top</a></p>
+    <p style="font-size:0.75rem; margin-top:6px;">Empowering students with transparent grievance redressal</p>
+</div>
+
+<script>
+    // active nav highlight
+    const sections = document.querySelectorAll('section, #home, #about, #photos, #contact');
+    const navLinks = document.querySelectorAll('.m');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollPos = window.scrollY + 130;
+        sections.forEach(sec => {
+            const top = sec.offsetTop;
+            const h = sec.offsetHeight;
+            if(scrollPos >= top && scrollPos < top + h) current = sec.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            link.style.color = '#1e293b';
+            link.style.fontWeight = '500';
+            if(link.getAttribute('href') === `#${current}`) {
+                link.style.color = '#2563eb';
+                link.style.fontWeight = '700';
+            }
+        });
+    });
+</script>
+</body>
+</html>
